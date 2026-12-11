@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08020f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Yeuri External">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Yeuri External</title>
+</head>
+<body>
+
+  <section class="gate" id="gate">
+    <div class="gate-card">
+      <div class="gate-logo">♛<b>Y</b></div>
+      <p class="eyebrow">ACCESO PRIVADO</p>
+      <h1>YEURI <span>EXTERNAL</span></h1>
+      <p class="gate-sub">Introduce tu KEY para continuar</p>
+      <input id="key-input" class="key-input" type="text" placeholder="Introduce tu KEY" autocomplete="off">
+      <button class="primary gate-button" id="verify-key">VERIFICAR KEY</button>
+      <p class="contact-line">¿Necesitas una KEY? <strong>Contacto: +1 809-661-4753</strong></p>
+      <p class="gate-message" id="gate-message" aria-live="polite"></p>
+      <button class="creator-link" id="open-creator">Panel del creador</button>
+    </div>
+  </section>
+  <section class="creator-screen" id="creator-screen" hidden>
+    <div class="creator-card">
+      <button class="back-link" id="back-gate">← Volver</button>
+      <div class="gate-logo small-logo">Y</div>
+      <p class="eyebrow">ADMINISTRACIÓN LOCAL</p>
+      <h2>Generador de KEY</h2>
+      <p class="gate-sub">Crea códigos de acceso de demostración.</p>
+      <label class="field-label" for="key-duration">Duración</label>
+      <select id="key-duration" class="key-input">
+        <option value="1">1 día</option><option value="7">7 días</option>
+        <option value="30">30 días</option><option value="365">1 año</option>
+      </select>
+      <button class="primary gate-button" id="generate-key">GENERAR KEY</button>
+      <div class="generated" id="generated" hidden><span id="generated-value"></span><button id="copy-key">COPIAR</button></div>
+      <p class="gate-message" id="creator-message"></p>
+      <p class="fine-print">Prototipo local: las claves se guardan en este dispositivo y no son seguras para distribuir públicamente.</p>
+    </div>
+  </section>
+
+  <div class="app-shell" id="main-app" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo"><span>Y</span><b>♛</b></div>
+        <div><h1>Yeuri <em>External</em></h1><p><i class="dot"></i> Online · v1.0.0</p></div>
+      </div>
+      <button class="icon-btn" aria-label="Configuración" data-page="settings">⚙</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="crown">♛</div>
+        <div class="hero-y">Y</div>
+        <div class="hero-copy"><small>BIENVENIDO A</small><h2>YEURI<br><strong>EXTERNAL</strong></h2><p>Tu espacio gaming, a tu estilo.</p></div>
+        <div class="hero-tag">MODO<br><b>PREMIUM</b></div>
+      </section>
+
+      <section class="status-card">
+        <div class="bolt">ϟ</div>
+        <div><h3>Yeuri External está listo</h3><p>Explora tu panel personalizado</p></div>
+        <span class="active"><i></i> Activo</span>
+      </section>
+
+      <section class="section-head"><h2>Panel principal</h2><span>PERSONALIZA TU EXPERIENCIA</span></section>
+      <section class="tiles">
+        <button class="tile" data-page="aimbot"><span class="tile-icon">◎</span><span><b>Aimbot</b><small>Información del módulo</small></span><strong>›</strong></button>
+        <button class="tile" data-page="hologram"><span class="tile-icon">◇</span><span><b>Holograma</b><small>Vista y personalización</small></span><strong>›</strong></button>
+        <button class="tile" data-page="skins"><span class="tile-icon">✧</span><span><b>Skin</b><small>Galería de estilos</small></span><strong>›</strong></button>
+        <button class="tile" data-page="more"><span class="tile-icon">•••</span><span><b>Otros</b><small>Más opciones</small></span><strong>›</strong></button>
+      </section>
+
+      <section class="info-card">
+        <h3>♛ &nbsp;Información</h3>
+        <div class="info-row"><div class="mini-logo">Y</div><div><b>Yeuri External</b><p>“Más que un diseño, tu identidad.”</p><span class="creator">✓ Desarrollado por Yeuri</span></div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item selected" data-page="home"><span>⌂</span>Inicio</button>
+      <button class="nav-item" data-page="profile"><span>♟</span>Perfil</button>
+      <button class="nav-item" data-page="support"><span>☆</span>Soporte</button>
+      <button class="nav-item" data-page="settings"><span>⚙</span>Ajustes</button>
+    </nav>
+  </div>
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal"><button class="close" id="close">×</button><div class="modal-mark">Y</div><h2 id="modal-title">Yeuri External</h2><p id="modal-copy"></p><button class="primary" id="modal-ok">Entendido</button></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
