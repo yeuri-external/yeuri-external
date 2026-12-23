@@ -1,0 +1,68 @@
+workflows:
+  yeuri-ios:
+    name: YEURI EXTERNAL iOS
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+
+    environment:
+      xcode: latest
+
+    scripts:
+      - name: Prepare project
+        script: |
+          ZIP=$(find . -maxdepth 2 -name "*.zip" -print -quit)
+
+          if [ -n "$ZIP" ]; then
+            mkdir -p extracted
+            unzip -o "$ZIP" -d extracted
+          fi
+
+      - name: Find Xcode project
+        script: |
+          PROJECT=$(find . -name "*.xcodeproj" -print -quit)
+
+          if [ -z "$PROJECT" ]; then
+            echo "ERROR: No se encontro proyecto Xcode"
+            exit 1
+          fi
+
+          echo "Proyecto encontrado: $PROJECT"
+          xcodebuild -list -project "$PROJECT"
+
+      - name: Build iOS app
+        script: |
+          PROJECT=$(find . -name "*.xcodeproj" -print -quit)
+
+          SCHEME=$(xcodebuild -list -project "$PROJECT" 2>/dev/null | grep -A 5 "Schemes:" | tail -n 1 | xargs)
+
+          if [ -z "$SCHEME" ]; then
+            echo "ERROR: No se encontro Scheme"
+            exit 1
+          fi
+
+          xcodebuild \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Create IPA
+        script: |
+          mkdir -p Payload
+
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" -print -quit)
+
+          if [ -z "$APP" ]; then
+            echo "ERROR: No se encontro archivo APP"
+            exit 1
+          fi
+
+          cp -R "$APP" Payload/
+          zip -r YEURI-EXTERNAL.ipa Payload
+
+    artifacts:
+      - YEURI-EXTERNAL.ipa
+      - build/Build/Products/Release-iphoneos/*.app
