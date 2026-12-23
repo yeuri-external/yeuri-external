@@ -1,0 +1,27 @@
+
+workflows:
+  yeuri-ios:
+    name: YEURI EXTERNAL iOS
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Find Xcode project
+        script: |
+          PROJECT=$(find . -name "*.xcodeproj" -print -quit)
+          if [ -z "$PROJECT" ]; then
+            echo "No se encontro proyecto Xcode"
+            exit 1
+          fi
+          SCHEME=$(xcodebuild -list -project "$PROJECT" | grep -A 5 "Schemes:" | tail -n 1 | xargs)
+          xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Create unsigned IPA
+        script: |
+          mkdir -p Payload
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" -print -quit)
+          cp -R "$APP" Payload/
+          zip -r YEURI-EXTERNAL.ipa Payload
+    artifacts:
+      - YEURI-EXTERNAL.ipa
+      - /tmp/xcodebuild_logs/*.log
