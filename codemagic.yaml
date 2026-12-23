@@ -10,39 +10,27 @@ workflows:
     scripts:
       - name: Prepare project
         script: |
-          ZIP=$(find . -maxdepth 2 -name "*.zip" -print -quit)
-
-          if [ -n "$ZIP" ]; then
-            mkdir -p extracted
-            unzip -o "$ZIP" -d extracted
+          ZIP=$(find . -name "YEURI_EXTERNAL_iOS_Project.zip" -print -quit)
+          if [ -z "$ZIP" ]; then
+            echo "ERROR: No se encontro el ZIP"
+            exit 1
           fi
+          mkdir -p extracted
+          unzip -o "$ZIP" -d extracted
 
-      - name: Find Xcode project
+      - name: Build iOS app
         script: |
-          PROJECT=$(find . -name "*.xcodeproj" -print -quit)
-
+          PROJECT=$(find extracted -name "*.xcodeproj" -print -quit)
           if [ -z "$PROJECT" ]; then
             echo "ERROR: No se encontro proyecto Xcode"
             exit 1
           fi
 
-          echo "Proyecto encontrado: $PROJECT"
           xcodebuild -list -project "$PROJECT"
-
-      - name: Build iOS app
-        script: |
-          PROJECT=$(find . -name "*.xcodeproj" -print -quit)
-
-          SCHEME=$(xcodebuild -list -project "$PROJECT" 2>/dev/null | grep -A 5 "Schemes:" | tail -n 1 | xargs)
-
-          if [ -z "$SCHEME" ]; then
-            echo "ERROR: No se encontro Scheme"
-            exit 1
-          fi
 
           xcodebuild \
             -project "$PROJECT" \
-            -scheme "$SCHEME" \
+            -scheme YeuriExternal \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
@@ -51,15 +39,12 @@ workflows:
 
       - name: Create IPA
         script: |
-          mkdir -p Payload
-
           APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" -print -quit)
-
           if [ -z "$APP" ]; then
-            echo "ERROR: No se encontro archivo APP"
+            echo "ERROR: No se encontro la APP"
             exit 1
           fi
-
+          mkdir -p Payload
           cp -R "$APP" Payload/
           zip -r YEURI-EXTERNAL.ipa Payload
 
