@@ -1,0 +1,174 @@
+// !$*UTF8*$!
+{
+   archiveVersion = 1;
+    classes = {
+    };
+    objectVersion = 56;
+
+    objects = {
+        A10000000000000000000001 = {
+            isa = PBXBuildFile;
+            fileRef = A20000000000000000000001;
+        };
+        A10000000000000000000002 = {
+            isa = PBXBuildFile;
+            fileRef = A20000000000000000000002;
+        };
+        A10000000000000000000003 = {
+            isa = PBXBuildFile;
+            fileRef = A20000000000000000000003;
+        };
+
+        A20000000000000000000001 = {
+            isa = PBXFileReference;
+            lastKnownFileType = sourcecode.swift;
+            path = YeuriExternal1App.swift;
+            sourceTree = "<group>";
+        };
+        A20000000000000000000002 = {
+            isa = PBXFileReference;
+            lastKnownFileType = sourcecode.swift;
+            path = MainView.swift;
+            sourceTree = "<group>";
+        };
+        A20000000000000000000003 = {
+            isa = PBXFileReference;
+            lastKnownFileType = sourcecode.swift;
+            path = PatchLibrary.swift;
+            sourceTree = "<group>";
+        };
+        A20000000000000000000004 = {
+            isa = PBXFileReference;
+            explicitFileType = wrapper.application;
+            path = YeuriExternal1.app;
+            sourceTree = BUILT_PRODUCTS_DIR;
+        };
+
+        A30000000000000000000001 = {
+            isa = PBXGroup;
+            children = (
+                A20000000000000000000001,
+                A20000000000000000000002,
+                A20000000000000000000003,
+            );
+            path = YeuriExternal1;
+            sourceTree = "<group>";
+        };
+        A30000000000000000000002 = {
+            isa = PBXGroup;
+            children = (
+                A30000000000000000000001,
+                A20000000000000000000004,
+            );
+            sourceTree = "<group>";
+        };
+
+        A40000000000000000000001 = {
+            isa = PBXNativeTarget;
+            buildConfigurationList = A50000000000000000000001;
+            buildPhases = (
+                A60000000000000000000001,
+                A60000000000000000000002,
+            );
+            buildRules = (
+            );
+            dependencies = (
+            );
+            name = YeuriExternal1;
+            productName = YeuriExternal1;
+            productReference = A20000000000000000000004;
+            productType = "com.apple.product-type.application";
+        };
+
+        A70000000000000000000001 = {
+            isa = PBXProject;
+            attributes = {
+                LastUpgradeCheck = 1600;
+                TargetAttributes = {
+                    A40000000000000000000001 = {
+                        CreatedOnToolsVersion = 16.0;
+                    };
+                };
+            };
+            buildConfigurationList = A50000000000000000000002;
+            compatibilityVersion = "Xcode 14.0";
+            mainGroup = A30000000000000000000002;
+            productRefGroup = A30000000000000000000002;
+            projectDirPath = "";
+            projectRoot = "";
+            targets = (
+                A40000000000000000000001,
+            );
+        };
+
+        A60000000000000000000001 = {
+            isa = PBXSourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+                A10000000000000000000001,
+                A10000000000000000000002,
+                A10000000000000000000003,
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        A60000000000000000000002 = {
+            isa = PBXFrameworksBuildPhase;
+            buildActionMask = 2147483647;
+            files = (
+            );
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+
+        A80000000000000000000001 = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                GENERATE_INFOPLIST_FILE = YES;
+                INFOPLIST_KEY_CFBundleDisplayName = "YEURI EXTERNAL";
+                INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+                PRODUCT_BUNDLE_IDENTIFIER = com.yeuri.external;
+                PRODUCT_NAME = YeuriExternal1;
+                SWIFT_VERSION = 5.0;
+                IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+                TARGETED_DEVICE_FAMILY = 1;
+                SDKROOT = iphoneos;
+            };
+            name = Debug;
+        };
+        A80000000000000000000002 = {
+            isa = XCBuildConfiguration;
+            buildSettings = {
+                GENERATE_INFOPLIST_FILE = YES;
+                INFOPLIST_KEY_CFBundleDisplayName = "YEURI EXTERNAL";
+                INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+                PRODUCT_BUNDLE_IDENTIFIER = com.yeuri.external;
+                PRODUCT_NAME = YeuriExternal1;
+                SWIFT_VERSION = 5.0;
+                IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+                TARGETED_DEVICE_FAMILY = 1;
+                SDKROOT = iphoneos;
+            };
+            name = Release;
+        };
+
+        A50000000000000000000001 = {
+            isa = XCConfigurationList;
+            buildConfigurations = (
+                A80000000000000000000001,
+                A80000000000000000000002,
+            );
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+        A50000000000000000000002 = {
+            isa = XCConfigurationList;
+            buildConfigurations = (
+                A80000000000000000000001,
+                A80000000000000000000002,
+            );
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+    };
+
+    rootObject = A70000000000000000000001;
+}
