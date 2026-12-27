@@ -1,0 +1,33 @@
+workflows:
+  yeuri-external-ios:
+    name: YEURI EXTERNAL 1.0
+    max_build_duration: 60
+
+    instance_type: mac_mini_m2
+
+    environment:
+      xcode: latest
+      vars:
+        XCODE_PROJECT: "YeuriExternal1.xcodeproj"
+        XCODE_SCHEME: "YeuriExternal1"
+
+    scripts:
+      - name: Check project
+        script: |
+          ls -la
+          test -d "$XCODE_PROJECT"
+
+      - name: Build iOS app
+        script: |
+          xcodebuild \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+    artifacts:
+      - build/ios/iphoneos/*.app
+      - /tmp/xcodebuild_logs/*.log
