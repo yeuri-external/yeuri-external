@@ -1,0 +1,34 @@
+name: Build YEURI EXTERNAL 1.0
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - Principal
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Xcode
+        run: xcodebuild -version
+
+      - name: Compilar YEURI EXTERNAL
+        run: |
+          xcodebuild \
+            -project YeuriExternal1.xcodeproj \
+            -scheme YeuriExternal1 \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Guardar aplicación compilada
+        uses: actions/upload-artifact@v4
+        with:
+          name: YEURI-EXTERNAL-1.0
+          path: build/Build/Products/Release-iphoneos/YeuriExternal1.app
